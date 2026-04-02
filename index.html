@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 Indian YouTubers | College Project</title>
+    <style>
+        :root {
+            --primary-color: #ff0000;
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --text-light: #e0e0e0;
+            --accent-neon: #ffcc00;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2a0000, #000000);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .filter-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--accent-neon);
+            color: var(--accent-neon);
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: var(--accent-neon);
+            color: #000;
+            box-shadow: 0 0 15px var(--accent-neon);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .image-box {
+            position: relative;
+            height: 250px;
+            width: 100%;
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-btn {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff0000;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .video-btn:hover {
+            background: #cc0000;
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        .info {
+            padding: 20px;
+        }
+
+        .info h2 {
+            margin: 0 0 5px 0;
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        .handle {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .desc {
+            font-size: 0.9rem;
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #222;
+            color: #ccc;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 15px;
+            border: 1px solid #444;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Top 10 Indian YouTubers</h1>
+        <div class="filter-container">
+            <button class="filter-btn" onclick="filterData('all')">All</button>
+            <button class="filter-btn" onclick="filterData('comedy')">Comedy</button>
+            <button class="filter-btn" onclick="filterData('gaming')">Gaming</button>
+        </div>
+    </header>
+
+    <div class="container" id="creatorGrid">
+
+        <div class="card comedy">
+            <div class="image-box">
+                <img src="carry.jpg" alt="CarryMinati Face">
+                <a href="https://www.google.com/search?q=CarryMinati+most+viewed+video" class="video-btn" target="_blank">▶ Search Top Video</a>
+            </div>
+            <div class="info">
+                <h2>Ajey Nagar</h2>
+                <span class="handle">@CarryMinati</span>
+                <p class="desc">India's biggest roaster, known for his aggressive and hilarious commentary style.</p>
+                <span class="tag">Comedy</span>
+            </div>
+        </div>
+
+        <div class="card comedy">
+            <div class="image-box">
+                <img src="bhuvan.jpg" alt="Bhuvan Bam Face">
+                <a href="https://www.google.com/search?q=BB+Ki+Vines+most+viewed+video" class="video-btn" target="_blank">▶ Search Top Video</a>
+            </div>
+            <div class="info">
+                <h2>Bhuvan Bam</h2>
+                <span class="handle">@BBKiVines</span>
+                <p class="desc">Plays multiple characters himself. A pioneer of Indian YouTube comedy.</p>
+                <span class="tag">Comedy</span>
+            </div>
+        </div>
+
+        <div class="card comedy">
+            <div class="image-box">
+                <img src="ashish.jpg" alt="Ashish Chanchlani Face">
+                <a href="https://www.google.com/search?q=Ashish+Chanchlani+most+viewed+video" class="video-btn" target="_blank">▶ Search Top Video</a>
+            </div>
+            <div class="info">
+                <h2>Ashish Chanchlani</h2>
+                <span class="handle">@ashishchanchlanivines</span>
+                <p class="desc">Creates highly relatable and energetic comedy sketches about daily life.</p>
+                <span class="tag">Comedy</span>
+            </div>
+        </div>
+
+        <div class="card comedy">
+            <div class="image-box">
+                <img src="r2h.jpg" alt="Round2Hell Face">
+                <a href="https://www.google.com/search?q=Round2Hell+most+viewed+video" class="video-btn" target="_blank">▶ Search Top Video</a>
+            </div>
+            <div class="info">
+                <h2>Round2Hell</h2>
+                <span class="handle">@Round2hell</span>
+                <p class="desc">A trio of friends who make cinematic, long-format comedy videos.</p>
+                <span class="tag">Comedy</span>
+            </div>
+        </div>
+
+        <div class="card comedy">
+            <div class="image-box">
+                <img src="harsh.jpg" alt="Harsh Beniwal Face">
+                <a href="https://www.google.com/search?q=Harsh+Beniwal+most+viewed+video" class="video-btn" target="_blank">▶ Search Top Video</a>
+            </div>
+            <div class="info">
+                <h2>Harsh Beniwal</h2>
+                <span class="handle">@harshbeniwal</span>
+                <p class="desc">Famous for his short films, story-based comedy, and acting skills.</p>
+                <span class="tag">Comedy</span>
+            </div>
+        </div>
+
+        <div class="card gaming">
+            <div class="image-box">
+                <img src="ajju.jpg" alt="Total Gaming Face">
+                <a href="https://www.google.com/search?q=Total+Gaming+most+viewed+video" class="video-btn" target="_blank">▶ Search Top Video</a>
+            </div>
+            <div class="info">
+                <h2>Ajendra Variya</h2>
+                <span class="handle">@TotalGaming093</span>
+                <p class="desc">Massive Free Fire player and commentator with a huge global audience.</p>
+                <span class="tag">Gaming</span>
+            </div>
+        </div>
+
+        <div class="card gaming">
+            <div class="image-box">
+                <img src="ujjwal.jpg" alt="Techno Gamerz Face">
+                <a href="https://www.google.com/search?q=Techno+Gamerz+most+viewed+video" class="video-btn" target="_blank">▶ Search Top Video</a>
+            </div>
+            <div class="info">
+                <h2>Ujjwal Chaurasia</h2>
+                <span class="handle">@TechnoGamerzOfficial</span>
+                <p class="desc">Story-driven GTA V gameplays and epic Minecraft building series.</p>
+                <span class="tag">Gaming</span>
+            </div>
+        </div>
+
+        <div class="card gaming">
+            <div class="image-box">
+                <img src="mortal.jpg" alt="Mortal Face">
+                <a href="https://www.google.com/search?q=Mortal+YT+most+viewed+video" class="video-btn" target="_blank">▶ Search Top Video</a>
+            </div>
+            <div class="info">
+                <h2>Naman Mathur</h2>
+                <span class="handle">@MortaLyt</span>
+                <p class="desc">Professional BGMI/PUBG Esports player known for his humble nature.</p>
+                <span class="tag">Gaming</span>
+            </div>
+        </div>
+
+        <div class="card gaming">
+            <div class="image-box">
+                <img src="scout.jpg" alt="Scout Face">
+                <a href="https://www.google.com/search?q=scoutOP+most+viewed+video" class="video-btn" target="_blank">▶ Search Top Video</a>
+            </div>
+            <div class="info">
+                <h2>Tanmay Singh</h2>
+                <span class="handle">@scoutOp</span>
+                <p class="desc">Highly skilled BGMI assaulter known for his intense and aggressive gameplay.</p>
+                <span class="tag">Gaming</span>
+            </div>
+        </div>
+
+        <div class="card gaming">
+            <div class="image-box">
+                <img src="dynamo.jpg" alt="Dynamo Gaming Face">
+                <a href="https://www.google.com/search?q=Dynamo+Gaming+most+viewed+video" class="video-btn" target="_blank">▶ Search Top Video</a>
+            </div>
+            <div class="info">
+                <h2>Aadii Sawant</h2>
+                <span class="handle">@DynamoGaming</span>
+                <p class="desc">Pioneer of PUBG Mobile streaming in India, famous for his sniper shots.</p>
+                <span class="tag">Gaming</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function filterData(category) {
+            let cards = document.getElementsByClassName("card");
+            for (let i = 0; i < cards.length; i++) {
+                if (category === "all") {
+                    cards[i].style.display = "block";
+                } else {
+                    if (cards[i].classList.contains(category)) {
+                        cards[i].style.display = "block";
+                    } else {
+                        cards[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
